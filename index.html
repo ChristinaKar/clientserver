@@ -26,11 +26,11 @@
         Εμφάνιση %nk%
       </button>
 
-       <!-- Τρίτο κουμπί -->
+
+      <!-- Τρίτο κουμπί -->
       <button id="loadDbBtn3" class="btn btn-primary btn-lg px-4">
-        Εμφάνιση username ASC
+        Εμφάνιση order by username
       </button>
-      
       <div id="status" class="mt-3 text-danger fw-bold"></div>
 
       <div class="table-responsive mt-4" id="tableContainer">
@@ -163,7 +163,8 @@ document.getElementById('loadDbBtn2').addEventListener('click', async () => {
   }
 });
 
-  // Κώδικας για το Τρίτο κουμπί
+
+// Κώδικας για το τρίτο κουμπί
 
 
 document.getElementById('loadDbBtn3').addEventListener('click', async () => {
@@ -187,7 +188,7 @@ document.getElementById('loadDbBtn3').addEventListener('click', async () => {
 
     const buffer = await response.arrayBuffer();
     const db = new SQL.Database(new Uint8Array(buffer));
-    const results = db.exec("SELECT * FROM USERS ORDER BY username 'ASC');
+    const results = db.exec("SELECT * FROM USERS  ORDER BY username ASC");
 
     if (results.length === 0) {
       statusDiv.textContent = "Άδειος πίνακας";
