@@ -1,0 +1,14 @@
+DROP TABLE users; 
+
+CREATE TABLE users (
+id INTEGER PRIMARY KEY,
+username TEXT NOT NULL, 
+email TEXT NOT NULL
+);
+
+INSERT INTO users (id, username, email) VALUES
+(1, 'nk', 'nk@yahoo.com'),
+(2, 'gk', 'gk@gmail.com'),
+(3, 'nk13', 'nk13@hotmail.com');
+
+SELECT * FROM USERS WHERE username LIKE '%nk%';
