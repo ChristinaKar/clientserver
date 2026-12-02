@@ -187,7 +187,7 @@ document.getElementById('loadDbBtn3').addEventListener('click', async () => {
 
     const buffer = await response.arrayBuffer();
     const db = new SQL.Database(new Uint8Array(buffer));
-    const results = db.exec("SELECT * FROM USERS ORDER BY username 'ASC'");
+    const results = db.exec("SELECT * FROM USERS ORDER BY username ASC");
 
     if (results.length === 0) {
       statusDiv.textContent = "Άδειος πίνακας";
